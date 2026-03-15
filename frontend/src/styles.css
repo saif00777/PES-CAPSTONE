@@ -1,0 +1,150 @@
+:root {
+  --bg: #f4efe7;
+  --card: #fff9f1;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --accent: #b45309;
+  --accent-2: #78350f;
+  --line: #e7dccb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 20%, #f8e9cc 0%, transparent 40%),
+    radial-gradient(circle at 80% 0%, #e8d5b5 0%, transparent 35%),
+    var(--bg);
+}
+
+.page {
+  min-height: 100vh;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 16px 40px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: 0.5px;
+}
+
+.hero p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.chatbox {
+  margin-top: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+  overflow: hidden;
+}
+
+.messages {
+  min-height: 55vh;
+  max-height: 65vh;
+  overflow: auto;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: #fffdf8;
+}
+
+.msg {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  animation: fadeIn 0.2s ease;
+}
+
+.msg.user {
+  background: #fff4e5;
+}
+
+.msg.assistant {
+  background: #fff;
+}
+
+.msg strong {
+  font-size: 0.85rem;
+  color: var(--accent-2);
+}
+
+.msg p {
+  white-space: pre-wrap;
+  margin: 6px 0 0;
+  line-height: 1.4;
+}
+
+.inputRow {
+  display: flex;
+  border-top: 1px solid var(--line);
+  padding: 10px;
+  gap: 8px;
+}
+
+.inputRow input {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.95rem;
+}
+
+.inputRow button {
+  border: none;
+  background: var(--accent);
+  color: white;
+  border-radius: 10px;
+  padding: 0 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inputRow button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .messages {
+    min-height: 50vh;
+  }
+
+  .inputRow {
+    flex-direction: column;
+  }
+
+  .inputRow button {
+    width: 100%;
+    padding: 12px;
+  }
+}
